@@ -1,0 +1,32 @@
+# Programa per calcular el cost total d'un viatge escolar
+
+def calcular_cost_viatge(cost_autobus, preu_per_alumne, num_alumnes,
+                          llindar_descompte, percentatge_descompte):
+    # Comprovar si s'aplica descompte
+    if num_alumnes >= llindar_descompte:
+        preu_final = preu_per_alumne * (1 - percentatge_descompte / 100)
+    else:
+        preu_final = preu_per_alumne
+
+    # Calcular costos
+    cost_variable = preu_final * num_alumnes
+    cost_total = cost_autobus + cost_variable
+    cost_per_persona = cost_total / num_alumnes
+
+    return cost_total, cost_per_persona
+
+
+
+if __name__ == "__main__":
+    cost_autobus = float(input("Introdueix el cost de l'autobús: "))
+    preu_per_alumne = float(input("Introdueix el preu per alumne: "))
+    num_alumnes = float(input("Introdueix el nombre d'alumnes: "))
+    llindar_descompte = float(input("Introdueix el llindar per aplicar descompte: "))
+    percentatge_descompte = float(input("Introdueix el percentatge de descompte: "))
+
+    total, per_cap = calcular_cost_viatge(cost_autobus, preu_per_alumne,
+                                          num_alumnes, llindar_descompte,
+                                          percentatge_descompte)
+
+    print(f"Cost total del viatge: {total:.2f} €")
+    print(f"Cost per alumne: {per_cap:.2f} €")
