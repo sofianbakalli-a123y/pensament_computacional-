@@ -1,0 +1,77 @@
+Càlcul del cost total d’un viatge escolar
+Enunciat del problema
+Una classe prepara un viatge escolar. Hi ha un cost fix d’autobús i un cost variable per alumne (entrada al museu, assegurança i material). A més, es pot aplicar un descompte si el grup supera un nombre mínim d’alumnes.
+Has de calcular el cost total del viatge i també el cost per alumne.
+
+Variables i dades d’entrada
+cost_autobus : cost fix de l’autobús
+
+
+preu_per_alumne : cost variable per cada alumne
+entrada museu
+assegurança
+material
+
+
+preu por alumnes
+num_alumnes : nombre d’alumnes que participen
+
+
+llindar_descompte : nombre mínim d’alumnes per obtenir descompte
+
+
+percentatge_descompte : descompte aplicat al preu per alumne (en %)
+
+
+
+Procés de resolució — Pensament Computacional
+1. Descomposició
+Dividim el problema en parts:
+Comprovar si s’aplica descompte
+
+
+Calcular cost variable
+
+
+Calcular cost total
+
+
+Calcular cost per alumne
+
+
+2. Reconeixement de patrons
+Els costos variables segueixen la mateixa fórmula sempre: preu × alumnes.
+3. Abstracció
+Només necessitem preu per alumne, nombre d’alumnes i cost fix.
+4. Algorisme
+Si num_alumnes >= llindar_descompte:
+    preu_final = preu_per_alumne * (1 - percentatge_descompte/100)
+
+    preu_final = preu_per_alumne
+
+cost_variable = preu_final * num_alumnes
+cost_total = cost_autobus + cost_variable
+cost_per_persona = cost_total / num_alumnes
+
+Exemple senzill
+cost_autobus = 250 €
+
+
+preu_per_alumne = 12 €
+
+
+num_alumnes = 30
+
+
+llindar_descompte = 25
+
+
+percentatge_descompte = 10%
+
+
+Com s’aplica descompte:
+preu_final = preu_per_alumne * 0.9 = 10.8 €
+cost_variable = 10.8 * 30 = 324 €
+cost_total = 250 + 324 = 574 €
+cost_per_persona = 574 / 30 ≈ 19.13 €
+
